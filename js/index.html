@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Libros - Sistema de Biblioteca</title>
+    <style>
+        /* Variables de color y diseño */
+        :root {
+            /* 1. Cambiamos el fondo de la tarjeta para que tenga una ligera transparencia (0.95) */
+            --card-bg: rgba(255, 255, 255, 0.95); 
+            --text-main: black
+            ;
+            --text-muted: #718096;
+            --accent-color: brown;
+            --accent-hover: brown;
+            --border-color: #e2e8f0;
+            --focus-ring: rgba(79, 70, 229, 0.2);
+        }
+
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            
+            /* ==========================================================================
+               CONFIGURACIÓN DE LA IMAGEN DE FONDO (UX/UI Best Practices)
+               ========================================================================== */
+            /* Agregamos un linear-gradient oscuro encima de la foto para mejorar el contraste */
+            background-image:  
+                             url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1600');
+            
+            /* NOTA: Para usar tu propia imagen local cambia la URL por: url('tu-imagen.jpg') */
+            
+            background-size: cover;          /* Hace que la imagen cubra toda la pantalla sin deformarse */
+            background-position: center;     /* Centra la imagen en vertical y horizontal */
+            background-repeat: no-repeat;    /* Evita que la imagen se duplique en mosaico */
+            background-attachment: fixed;    /* Mantiene el fondo fijo al hacer scroll en pantallas largas */
+        }
+
+        /* Contenedor del Formulario en Tarjeta */
+        .form-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 16px; /* Bordes un poco más curvos para un look moderno */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); /* Sombra más fuerte para despegar la tarjeta del fondo */
+            backdrop-filter: blur(8px); /* Efecto cristal / esmerilado detrás de la tarjeta */
+        }
+
+        /* Encabezado */
+        .form-header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .form-header a {
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .form-header button {
+            text-align: center;
+            text-decoration: none;
+
+        }
+
+        /* Grid para organizar en columnas */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Clases para controlar anchos */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Inputs, Selects y Textareas */
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #fff;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        /* Enfoques (Focus) interactivos */
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        /* Detalle visual para el precio */
+        .price-wrapper {
+            position: relative;
+        }
+        
+        .price-wrapper input {
+            padding-left: 28px;
+        }
+
+        .price-wrapper::before {
+            content: "$";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Botón de envío */
+        .btn-submit {
+            grid-column: span 2;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsividad para móviles */
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width, .btn-submit {
+                grid-column: span 1;
+            }
+            .form-container {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="form-header">
+            <h2>Registrar Nuevo Libro</h2>
+            <p>Introduce los datos correspondientes para ubicar el libro en el inventario.</p>
+        </div>
+
+        <form action="#" method="POST" class="form-grid">
+            
+            <div class="form-group full-width">
+                <label for="titulo">Título del Libro</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Cien años de soledad" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="autor">Autor</label>
+                <input type="text" id="autor" name="autor" placeholder="Gabriel García Márquez" required>
+            </div>
+
+            <div class="form-group">
+                <label for="isbn">ISBN</label>
+                <input type="text" id="isbn" name="isbn" placeholder="78-0307474728" required>
+            </div>
+
+            <div class="form-group">
+                <label for="anio">Año</label>
+                <input type="number" id="anio" name="anio" min="1000" max="2030" placeholder="1980" required>
+            </div>
+
+            <div class="form-group">
+                <label for="precio">Precio</label>
+                <div class="price-wrapper">
+                    <input type="number" id="precio" name="precio" step="0.01" min="0" placeholder="40.000" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="categoria">Categoría</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="ficcion">Ficción</option>
+                    <option value="no-ficcion">No Ficción</option>
+                    <option value="ciencia">Ciencia</option>
+                    <option value="historia">Historia</option>
+                    <option value="biografia">Biografía</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="estanteria">Estantería</label>
+                <input type="text" id="estanteria" name="estanteria" placeholder="Ej: Pasillo 4, Estante B" required>
+            </div>
+
+            <a href="dashboard.html" <button type="submit" class="btn-submit">Guardar en Catálogo</button></a>
+
+        </form>
+    </div>
+
+</body>
+</html>
+
+
